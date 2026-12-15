@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayseri Sever 💗</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#ff4d8d; --rose-d:#d6296b; --blush:#ffe3ee; --cream:#fff7fa; --plum:#4a1636; --berry:#9b2c6b; --gold:#ffb703; --ink:#3a1a2b;
+  --card:#ffffff; --shadow:0 10px 30px rgba(214,41,107,.15);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff0f6 0%,#ffe3ee 45%,#ffd6e8 100%) fixed;min-height:100vh;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hearts span{position:absolute;bottom:-40px;animation:rise linear infinite;opacity:.55}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+header,main,footer{position:relative;z-index:1}
+nav{display:flex;gap:.6rem;justify-content:flex-end;align-items:center;padding:.9rem 1.2rem;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:.6rem 1.2rem;font-weight:800;background:var(--rose);color:#fff;box-shadow:0 6px 16px rgba(255,77,141,.35);transition:transform .15s,background .15s}
+.btn:hover{background:var(--rose-d);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--rose-d);box-shadow:none;border:2px solid var(--blush)}
+.btn.sm{padding:.35rem .8rem;font-size:.85rem}
+.btn.danger{background:var(--plum)}
+.hero{text-align:center;padding:2rem 1rem 1.5rem}
+.hero h1{font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(2.6rem,9vw,5.2rem);color:var(--rose-d);line-height:1.1}
+.hero h1 .beat{display:inline-block;animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+.hero p{max-width:34rem;margin:.8rem auto 0;font-size:1.1rem;color:var(--berry)}
+.tools{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;max-width:960px;margin:1.2rem auto;padding:0 1rem}
+.tools input,.tools select{padding:.7rem 1.1rem;border-radius:999px;border:2px solid var(--blush);background:#fff;min-width:0}
+.tools input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.3rem;max-width:1100px;margin:0 auto;padding:1rem 1rem 3rem}
+.card{background:var(--card);border-radius:22px;padding:1.3rem;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;gap:.6rem;animation:pop .35s ease both;transition:transform .2s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg)}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+.card .kind{align-self:flex-start;background:var(--blush);color:var(--rose-d);padding:.2rem .7rem;border-radius:999px;font-size:.8rem;font-weight:800}
+.card.ev .kind{background:#fff3c4;color:#8a5a00}
+.card h3{font-size:1.25rem;color:var(--plum)}
+.meta{font-size:.9rem;color:var(--berry)}
+.tip{background:linear-gradient(135deg,#fff0f6,#ffe3ee);border-left:5px solid var(--rose);border-radius:12px;padding:.7rem .9rem;font-style:italic;font-size:.95rem}
+.actions{display:flex;gap:.5rem;margin-top:auto}
+.card::after{content:"💗";position:absolute;top:.8rem;right:1rem;font-size:1.3rem}
+.empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--berry);font-size:1.1rem}
+dialog{border:0;border-radius:24px;padding:1.6rem;width:min(480px,92vw);box-shadow:0 20px 60px rgba(74,22,54,.35);background:var(--cream)}
+dialog::backdrop{background:rgba(74,22,54,.45);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .25s ease}
+dialog h2{font-family:'Pacifico',cursive;font-weight:400;color:var(--rose-d);margin-bottom:.8rem}
+label{display:block;font-weight:800;font-size:.9rem;margin:.7rem 0 .25rem}
+dialog input,dialog select,dialog textarea{width:100%;padding:.65rem .9rem;border-radius:14px;border:2px solid var(--blush);background:#fff}
+.row{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1.2rem;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,120px);background:var(--plum);color:#fff;padding:.8rem 1.4rem;border-radius:999px;z-index:50;transition:transform .3s}
+.toast.show{transform:translate(-50%,0)}
+.warn{background:#fff3c4;color:#5a3b00;text-align:center;padding:.7rem;font-weight:700}
+footer{text-align:center;padding:2rem 1rem;color:var(--berry)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<div class="warn" id="cfgWarn" hidden></div>
+
+<header>
+  <nav>
+    <button class="btn ghost sm" id="langBtn" aria-label="Language">EN</button>
+    <span id="userBox"></span>
+    <button class="btn sm" id="authBtn" data-i18n="login">Giriş yap</button>
+  </nav>
+  <section class="hero">
+    <h1>Kayseri Sever <span class="beat">💗</span></h1>
+    <p data-i18n="tagline">Kayseri'nin en sevilen mekanları ve etkinlikleri, gezenlerin küçük notlarıyla.</p>
+    <div style="margin-top:1.2rem"><button class="btn" id="addBtn" data-i18n="add">💌 Yeni yer ekle</button></div>
+  </section>
+</header>
+
+<main>
+  <div class="tools">
+    <input id="q" type="search" data-i18n-ph="search" placeholder="Mekan veya etkinlik ara…" aria-label="search">
+    <select id="kindF" aria-label="filter">
+      <option value="" data-i18n="all">Hepsi</option>
+      <option value="mekan" data-i18n="places">Mekanlar</option>
+      <option value="etkinlik" data-i18n="events">Etkinlikler</option>
+    </select>
+  </div>
+  <div class="grid" id="list"></div>
+</main>
+<footer><span data-i18n="footer">Kayseri'yi sevenler için, sevgiyle yapıldı</span> 💗</footer>
+
+<!-- Yer ekle / düzenle -->
+<dialog id="placeDlg">
+  <h2 id="dlgTitle"></h2>
+  <form id="placeForm" method="dialog">
+    <label data-i18n="f_kind">Tür</label>
+    <select id="kind"><option value="mekan" data-i18n="place">Mekan</option><option value="etkinlik" data-i18n="event">Etkinlik</option></select>
+    <label data-i18n="f_name">Ad</label><input id="name" required minlength="2" maxlength="100">
+    <label data-i18n="f_district">Semt / ilçe</label><input id="district" maxlength="60">
+    <label data-i18n="f_desc">Açıklama</label><textarea id="desc" rows="3" maxlength="600"></textarea>
+    <label data-i18n="f_tip">Gezmenin güzel yönü (küçük ara söz)</label><textarea id="tip" rows="2" maxlength="280"></textarea>
+    <label data-i18n="f_date">Etkinlik tarihi (isteğe bağlı)</label><input id="date" type="date">
+    <div class="row">
+      <button type="button" class="btn ghost" data-close data-i18n="cancel">Vazgeç</button>
+      <button class="btn" id="saveBtn" data-i18n="save">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Giriş -->
+<dialog id="authDlg">
+  <h2 data-i18n="login">Giriş yap</h2>
+  <form id="authForm" method="dialog">
+    <label>E-posta</label><input id="email" type="email" required autocomplete="email">
+    <label data-i18n="pass">Şifre (en az 6 karakter)</label><input id="pass" type="password" minlength="6" required autocomplete="current-password">
+    <div class="row">
+      <button type="button" class="btn ghost" data-close data-i18n="cancel">Vazgeç</button>
+      <button type="button" class="btn ghost" id="signupBtn" data-i18n="signup">Kayıt ol</button>
+      <button class="btn" id="signinBtn" data-i18n="login">Giriş yap</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ====== 1) KENDİ SUPABASE BİLGİLERİNİZİ YAZIN (sadece anon public key!) ====== */
+const SUPABASE_URL = "https://yrkrnodydreoizxjvgjf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_9nwkz2E5nDAXgu954sKA0w_BQhIE1cE";
+/* ============================================================================= */
+
+const I18N = {
+ tr:{login:"Giriş yap",logout:"Çıkış",signup:"Kayıt ol",pass:"Şifre (en az 6 karakter)",tagline:"Kayseri'nin en sevilen mekanları ve etkinlikleri, gezenlerin küçük notlarıyla.",add:"💌 Yeni yer ekle",search:"Mekan veya etkinlik ara…",all:"Hepsi",places:"Mekanlar",events:"Etkinlikler",place:"Mekan",event:"Etkinlik",
+  f_kind:"Tür",f_name:"Ad",f_district:"Semt / ilçe",f_desc:"Açıklama",f_tip:"Gezmenin güzel yönü (küçük ara söz)",f_date:"Etkinlik tarihi (isteğe bağlı)",cancel:"Vazgeç",save:"Kaydet",footer:"Kayseri'yi sevenler için, sevgiyle yapıldı",
+  edit:"Düzenle",del:"Sil",newT:"Yeni yer ekle 💌",editT:"Yeri düzenle ✏️",empty:"Henüz burada bir şey yok. İlk önerini sen ekle 💗",need:"Eklemek için önce giriş yapmalısın.",
+  saved:"Kaydedildi 💗",deleted:"Silindi",confirm:"Bu kaydı silmek istiyor musun?",hi:"Merhaba",welcome:"Hoş geldin 💗",signedup:"Kayıt oluştu. E-posta doğrulaması açıksa gelen kutunu kontrol et.",bye:"Çıkış yapıldı",
+  cfg:"Önce index.html içine Supabase URL ve anon key bilgilerini yazın.",err:"Bir sorun oluştu: "},
+ en:{login:"Sign in",logout:"Sign out",signup:"Sign up",pass:"Password (min. 6 characters)",tagline:"Kayseri's best-loved places and events, with little notes from people who visited.",add:"💌 Add a place",search:"Search places or events…",all:"All",places:"Places",events:"Events",place:"Place",event:"Event",
+  f_kind:"Type",f_name:"Name",f_district:"District",f_desc:"Description",f_tip:"What's lovely about visiting (a little note)",f_date:"Event date (optional)",cancel:"Cancel",save:"Save",footer:"Made with love for people who love Kayseri",
+  edit:"Edit",del:"Delete",newT:"Add a place 💌",editT:"Edit place ✏️",empty:"Nothing here yet. Be the first to add a favorite 💗",need:"Please sign in to add a place.",
+  saved:"Saved 💗",deleted:"Deleted",confirm:"Delete this entry?",hi:"Hi",welcome:"Welcome 💗",signedup:"Signed up. If email confirmation is on, check your inbox.",bye:"Signed out",
+  cfg:"Set your Supabase URL and anon key inside index.html first.",err:"Something went wrong: "}
+};
+let lang = localStorage.getItem("ks_lang") || "tr";   // varsayılan: Türkçe
+const t = k => I18N[lang][k] || k;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const configured = !SUPABASE_URL.includes("PROJE_KODUNUZ") && !SUPABASE_ANON_KEY.startsWith("SIZIN");
+const sb = configured ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let user = null, rows = [], editId = null;
+
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2800)}
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  $("#langBtn").textContent = lang==="tr" ? "EN" : "TR";
+  $("#authBtn").textContent = user ? t("logout") : t("login");
+  $("#userBox").textContent = user ? `${t("hi")}, ${user.email.split("@")[0]}` : "";
+  render();
+}
+
+function fmtDate(d){return d ? new Date(d+"T00:00").toLocaleDateString(lang==="tr"?"tr-TR":"en-GB",{day:"numeric",month:"long",year:"numeric"}) : ""}
+
+function render(){
+  const q = $("#q").value.trim().toLowerCase(), k = $("#kindF").value;
+  const list = rows.filter(r => (!k || r.kind===k) && (!q || [r.name,r.district,r.description,r.tip].join(" ").toLowerCase().includes(q)));
+  $("#list").innerHTML = list.length ? list.map(r=>`
+    <article class="card ${r.kind==="etkinlik"?"ev":""}">
+      <span class="kind">${r.kind==="etkinlik"?"🎉 "+t("event"):"📍 "+t("place")}</span>
+      <h3>${esc(r.name)}</h3>
+      <div class="meta">${esc(r.district)}${r.event_date?" • 📅 "+fmtDate(r.event_date):""}</div>
+      ${r.description?`<p>${esc(r.description)}</p>`:""}
+      ${r.tip?`<div class="tip">💌 ${esc(r.tip)}</div>`:""}
+      ${user && r.user_id===user.id ? `<div class="actions"><button class="btn ghost sm" data-edit="${r.id}">✏️ ${t("edit")}</button><button class="btn danger sm" data-del="${r.id}">🗑 ${t("del")}</button></div>`:""}
+    </article>`).join("") : `<div class="empty">💗<br>${t("empty")}</div>`;
+}
+
+async function load(){
+  if(!sb) return;
+  const {data,error} = await sb.from("places").select("*").order("created_at",{ascending:false});
+  if(error) return toast(t("err")+error.message);
+  rows = data; render();
+}
+
+function openPlace(r){
+  if(!user) { toast(t("need")); return $("#authDlg").showModal(); }
+  editId = r?.id || null;
+  $("#dlgTitle").textContent = r ? t("editT") : t("newT");
+  $("#kind").value = r?.kind || "mekan"; $("#name").value = r?.name || ""; $("#district").value = r?.district || "";
+  $("#desc").value = r?.description || ""; $("#tip").value = r?.tip || ""; $("#date").value = r?.event_date || "";
+  $("#placeDlg").showModal();
+}
+
+$("#placeForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const body = {kind:$("#kind").value,name:$("#name").value.trim(),district:$("#district").value.trim()||null,description:$("#desc").value.trim()||null,tip:$("#tip").value.trim()||null,event_date:$("#date").value||null};
+  const res = editId ? await sb.from("places").update(body).eq("id",editId) : await sb.from("places").insert({...body,user_id:user.id});
+  if(res.error) return toast(t("err")+res.error.message);
+  $("#placeDlg").close(); toast(t("saved")); load();
+});
+
+$("#list").addEventListener("click", async e=>{
+  const ed = e.target.closest("[data-edit]"), dl = e.target.closest("[data-del]");
+  if(ed) openPlace(rows.find(r=>r.id===ed.dataset.edit));
+  if(dl && confirm(t("confirm"))){
+    const {error} = await sb.from("places").delete().eq("id",dl.dataset.del);
+    error ? toast(t("err")+error.message) : (toast(t("deleted")), load());
+  }
+});
+
+/* Kimlik doğrulama */
+async function auth(mode){
+  const email=$("#email").value.trim(), password=$("#pass").value;
+  if(!email||password.length<6) return $("#authForm").reportValidity();
+  const {error} = mode==="up" ? await sb.auth.signUp({email,password}) : await sb.auth.signInWithPassword({email,password});
+  if(error) return toast(t("err")+error.message);
+  $("#authDlg").close(); toast(mode==="up"?t("signedup"):t("welcome"));
+}
+$("#signinBtn").onclick = e=>{e.preventDefault();auth("in")};
+$("#signupBtn").onclick = ()=>auth("up");
+$("#authBtn").onclick = async ()=>{ if(!sb) return toast(t("cfg")); if(user){await sb.auth.signOut();toast(t("bye"))} else $("#authDlg").showModal() };
+$("#addBtn").onclick = ()=>{ sb ? openPlace(null) : toast(t("cfg")) };
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#q").oninput = render; $("#kindF").onchange = render;
+$("#langBtn").onclick = ()=>{lang=lang==="tr"?"en":"tr";localStorage.setItem("ks_lang",lang);applyLang()};
+
+/* Uçuşan kalpler */
+const hb=$("#hearts");
+for(let i=0;i<16;i++){const s=document.createElement("span");s.textContent=["💗","💖","💕","🩷"][i%4];
+  s.style.left=Math.random()*100+"%";s.style.fontSize=14+Math.random()*26+"px";
+  s.style.animationDuration=9+Math.random()*12+"s";s.style.animationDelay=-Math.random()*20+"s";hb.appendChild(s)}
+
+/* Başlangıç */
+if(!configured){const w=$("#cfgWarn");w.hidden=false;w.textContent="⚠️ "+t("cfg")}
+if(sb){
+  sb.auth.onAuthStateChange((_ev,session)=>{user=session?.user||null;applyLang()});
+  sb.auth.getSession().then(({data})=>{user=data.session?.user||null;applyLang()});
+  load();
+}
+applyLang();
+</script>
+</body>
+</html>
