@@ -1,4 +1,9 @@
 # Kayseri Sever 💗
+🔗 **Canlı site:** https://beyzagul298.github.io/kayseri-sever-web-tasarimim-odev2/
+
+📦 **GitHub repo:** https://github.com/beyzagul298/kayseri-sever-web-tasarimim-odev2
+
+🗄️ **Veritabanı:** Supabase (SQL: `sql/schema.sql`)
 
 Kayseri için etkinlik/mekan rehberi. Herkes ortak veriyi görür; giriş yapan kullanıcı yeni yer ekler, kendi eklediklerini düzenler/siler. Arayüz varsayılan olarak Türkçedir, EN/TR düğmesiyle İngilizceye geçilir.
 
