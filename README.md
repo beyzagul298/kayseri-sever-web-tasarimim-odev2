@@ -75,6 +75,8 @@ Sonradan değişiklik için: `git add .` > `git commit -m "mesaj"` > `git push`
 - [ ] Telefonda ve masaüstünde düzgün görünüyor
 - [ ] F12 > Console'da hata yok
 
+## Hazırlayan
+**Beyza Gül Davarcı** – Öğrenci No: 26905006
 Sorun çıkarsa: Supabase URL/anon key doğru mu, SQL çalıştı mı, Pages için `main` ve root seçili mi kontrol et.
 
 ## Hocaya teslim
